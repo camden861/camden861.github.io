@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Converter • Camden861</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fbfbfa;
+  --panel:#ffffff;
+  --text:#111;
+  --muted:#777;
+  --accent:#ffe066;
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.wrapper{
+  max-width:1100px;
+  margin:auto;
+  padding:32px;
+}
+
+/* NAV */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:60px;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:800;
+}
+
+.logo span{
+  background:var(--accent);
+  padding:6px 14px;
+  border-radius:12px;
+}
+
+nav{
+  display:flex;
+  gap:24px;
+}
+
+.nav-item{
+  position:relative;
+  font-weight:600;
+}
+
+.nav-item span{
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.nav-item:hover span{
+  background:rgba(0,0,0,.05);
+}
+
+.dropdown{
+  position:absolute;
+  top:100%;
+  left:0;
+  margin-top:12px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+  padding:8px;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(-6px) scale(.98);
+  transition:.25s ease;
+  min-width:200px;
+}
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  pointer-events:auto;
+  transform:none;
+}
+
+.dropdown a{
+  display:block;
+  padding:14px 16px;
+  text-decoration:none;
+  color:var(--text);
+  border-radius:14px;
+  transition:.15s;
+}
+
+.dropdown a:hover{
+  background:#f5f5f5;
+}
+
+/* TITLE */
+.page-title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.page-title h1{
+  font-size:42px;
+  margin:0;
+}
+
+.page-title p{
+  margin-top:8px;
+  color:var(--muted);
+}
+
+/* CONVERTER */
+.converter{
+  background:var(--panel);
+  border-radius:28px;
+  padding:30px;
+  box-shadow:0 18px 50px rgba(0,0,0,.08);
+  max-width:760px;
+  margin:auto;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+}
+
+.upload-area{
+  width:100%;
+  border:2px dashed #ccc;
+  border-radius:20px;
+  padding:80px 40px;
+  text-align:center;
+  cursor:pointer;
+  transition:.35s ease;
+}
+
+.upload-area.uploaded{
+  border-color:transparent;
+  padding:0;
+}
+
+.upload-area h2{
+  font-size:24px;
+  margin:0;
+  color:#555;
+}
+
+.upload-area p{
+  margin-top:8px;
+  color:#999;
+}
+
+.preview{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  animation:fadeUp .35s ease;
+}
+
+.converter.active .preview{
+  display:flex;
+}
+
+.preview img{
+  max-width:300px;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+.controls{
+  width:100%;
+  max-width:300px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.select{
+  appearance:none;
+  width:100%;
+  padding:14px 18px;
+  border-radius:16px;
+  border:0;
+  background:#f4f4f4;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button{
+  width:100%;
+  padding:15px 18px;
+  border-radius:16px;
+  border:0;
+  background:var(--accent);
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.back{
+  display:none;
+  background:none;
+  color:var(--muted);
+}
+
+.converter.active .back{
+  display:block;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+  <div class="logo"><span>Camden861</span></div>
+  <nav>
+    <div class="nav-item">
+      <span>Tools</span>
+      <div class="dropdown">
+        <a href="/imageconvert.html">Image Converter</a>
+        <a href="/unitconvert.html">Unit Converter</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <span>Web</span>
+      <div class="dropdown">
+        <a href="/colorpicker.html">Color Picker</a>
+        <a href="/notes.html">Quick Notes</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <span>Fun</span>
+      <div class="dropdown">
+        <a href="/clicker.html">Clicker</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="page-title">
+  <h1>Image Converter</h1>
+  <p>Convert your images to any popular format</p>
+</div>
+
+<div class="converter" id="converter">
+  <label class="upload-area" id="uploadLabel">
+    <input type="file" id="fileInput" accept="image/*" style="display:none">
+    <h2>Click or drag an image here</h2>
+    <p>Supports PNG, JPG, JPEG, WEBP, AVIF, BMP, GIF</p>
+  </label>
+
+  <div class="preview">
+    <img id="imgPreview">
+    <div class="controls">
+      <select class="select" id="format">
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG / JPEG</option>
+        <option value="image/webp">WEBP</option>
+        <option value="image/avif">AVIF</option>
+        <option value="image/bmp">BMP</option>
+        <option value="image/gif">GIF (static)</option>
+      </select>
+      <button id="convertBtn">Convert & Download</button>
+      <button class="back" id="backBtn">Back</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const converter = document.getElementById("converter");
+const fileInput = document.getElementById("fileInput");
+const imgPreview = document.getElementById("imgPreview");
+const convertBtn = document.getElementById("convertBtn");
+const backBtn = document.getElementById("backBtn");
+const format = document.getElementById("format");
+const uploadLabel = document.getElementById("uploadLabel");
+
+let image = new Image(), fileName = "image";
+
+const fileNameLabel = document.createElement("p");
+fileNameLabel.style.margin = "0";
+fileNameLabel.style.fontWeight = "600";
+fileNameLabel.style.color = "#333";
+fileNameLabel.style.animation = "fadeUp .35s ease";
+fileNameLabel.style.fontSize = "16px";
+
+uploadLabel.onclick = () => {
+  if (!converter.classList.contains("active")) {
+    fileInput.click();
+  }
+};
+
+fileInput.onchange = () => {
+  if(fileInput.files[0]) loadFile(fileInput.files[0]);
+};
+
+function loadFile(file){
+  if(!file || !file.type.startsWith("image")) return;
+  fileName = file.name.split(".")[0];
+  const reader = new FileReader();
+  reader.onload = e => {
+    image.onload = () => {
+      imgPreview.src = e.target.result;
+      converter.classList.add("active");
+      uploadLabel.classList.add("uploaded");
+      fileNameLabel.textContent = file.name;
+      if(!imgPreview.previousElementSibling || imgPreview.previousElementSibling !== fileNameLabel){
+        imgPreview.parentNode.insertBefore(fileNameLabel, imgPreview);
+      }
+    }
+    image.src = e.target.result;
+  }
+  reader.readAsDataURL(file);
+  fileInput.value = "";
+}
+
+convertBtn.onclick = () => {
+  const c = document.createElement("canvas");
+  c.width = image.naturalWidth;
+  c.height = image.naturalHeight;
+  c.getContext("2d").drawImage(image,0,0);
+  const mime = format.value;
+  const ext = mime.split("/")[1];
+  c.toBlob(b => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = `${fileName}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }, mime, mime==="image/jpeg"?0.92:1);
+}
+
+backBtn.onclick = () => {
+  converter.classList.remove("active");
+  imgPreview.src = "";
+  if(fileNameLabel.parentNode) fileNameLabel.remove();
+  fileInput.value = "";
+  uploadLabel.classList.remove("uploaded");
+}
+</script>
+
+
+
+
+</body>
+</html>

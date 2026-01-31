@@ -5,64 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Camden861</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#fcfcfb;
-  --panel:#ffffff;
-  --text:#0e0e0e;
-  --muted:#6b6b6b;
-  --accent:#ffe066;
-  --radius:18px;
+  --bg:#0a0c14;
+  --panel:#14171f;
+  --text:#e0e0e0;
+  --muted:#7a7c88;
+  --accent:#4aa8ff;
+  --accent2:#ff5fa1;
+  --radius:12px;
+  --transition-speed:0.1s;
 }
 
-*{box-sizing:border-box}
+*{box-sizing:border-box;}
 
-html,body{
+html, body{
   margin:0;
-  height:100%;
-  font-family:Inter,system-ui;
+  padding:0;
+  font-family:'Inter', system-ui;
   background:var(--bg);
   color:var(--text);
+  scroll-behavior:smooth;
 }
 
 body{
   display:flex;
-  justify-content:center;
-  align-items:flex-start;
-}
-
-.wrapper{
-  width:100%;
-  max-width:1100px;
-  padding:32px;
+  flex-direction:column;
 }
 
 header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:32px;
+  padding:8px 200px;
+  box-shadow:0 1px 10px rgba(0,0,0,0.6);
+  background:var(--panel);
+  z-index:100;
 }
 
 .logo{
-  font-weight:800;
-  font-size:28px;
+  font-weight:500;
+  font-size:22px;
   letter-spacing:-0.5px;
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
 
 .logo span{
-  background:var(--accent);
-  padding:6px 12px;
-  border-radius:12px;
+  background:;
+  color:var(--text);
+  padding:0px 4px;
+  border-radius:8px;
+  font-weight:700;
 }
 
 .topnav{
   display:flex;
-  gap:22px;
+  gap:16px;
 }
 
 .nav-item{
@@ -70,130 +77,149 @@ header{
   font-weight:600;
 }
 
-.nav-item span{
-  display:inline-block;
-  padding:10px 14px;
-  border-radius:12px;
+.nav-item > span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 10px;
+  border-radius:8px;
   cursor:pointer;
-  transition:background .2s ease, transform .2s ease;
+  transition:background var(--transition-speed) ease;
 }
 
-.nav-item:hover span{
-  background:rgba(0,0,0,0.04);
+.nav-item > span:hover{
+  background:rgba(74,168,255,0.15);
+}
+
+.nav-item::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  height:20px;
+}
+
+.nav-item:hover::after{
+  pointer-events:auto;
 }
 
 .nav-dropdown{
   position:absolute;
   top:100%;
   left:0;
-  margin-top:10px;
-  min-width:190px;
-  background:#fff;
-  border-radius:16px;
-  box-shadow:0 16px 44px rgba(0,0,0,0.14);
+  margin-top:5px;
+  min-width:200px;
+  background:var(--panel);
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6);
   opacity:0;
   pointer-events:none;
   transform:translateY(-6px);
-  transition:opacity .2s ease, transform .2s ease;
-  padding:6px;
+  transition:opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+  padding:5px 5px;
   z-index:20;
 }
 
-.nav-dropdown::before{
-  content:"";
-  position:absolute;
-  top:-12px;
-  left:0;
-  right:0;
-  height:12px;
-}
-
-.nav-item:hover .nav-dropdown,
-.nav-dropdown:hover{
+.nav-item:hover .nav-dropdown{
   opacity:1;
   pointer-events:auto;
-  transform:translateY(0);
+  transform:translateY(9px);
 }
 
 .nav-dropdown a{
-  display:block;
+  display:flex;
+  align-items:center;
+  gap:6px;
   width:100%;
-  padding:12px 14px 12px 16px;
+  padding:3px 7px;
   text-decoration:none;
   color:var(--text);
   font-size:14px;
   font-weight:500;
-  border-radius:12px;
-  position:relative;
-  transition:background .18s ease, transform .18s ease, padding-left .18s ease;
-}
-
-.nav-dropdown a::before{
-  content:"";
-  position:absolute;
-  left:8px;
-  top:50%;
-  width:4px;
-  height:0;
-  background:var(--accent);
-  border-radius:4px;
-  transform:translateY(-50%);
-  transition:height .18s ease;
+  border-radius:6px;
+  transition:background var(--transition-speed) ease, transform var(--transition-speed) ease, padding-left var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
 .nav-dropdown a:hover{
-  background:#f6f6f6;
-  transform:translateX(2px);
-  padding-left:20px;
+  background:rgba(74,168,255,0.1);
+  color:var(--accent);
 }
 
-.nav-dropdown a:hover::before{
-  height:60%;
+.wrapper{
+  padding:70px 32px 32px 32px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
 }
+
+main h1{
+  font-size:42px;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+  transition: color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+main p{
+  font-size:16px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+section{
+  background:var(--panel);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 2px 10px rgba(0,0,0,0.6);
+  transition:transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+section:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(0,0,0,0.8);
+}
+
+.material-icons{
+  font-size:18px;
+  vertical-align:unset;
+}
+
 </style>
 </head>
 
 <body>
-<div class="wrapper">
 <header>
-  <div class="logo"><span>Camden861</span></div>
-
+  <div class="logo">
+    <span>Camden861</span>
+  </div>
   <nav class="topnav">
     <div class="nav-item">
-      <span>Tools</span>
+      <span><span class="material-icons">build</span>Tools</span>
       <div class="nav-dropdown">
-        <a href="imageconvert.html">Image Converter</a>
-        <a href="unitconvert.html">Unit Converter</a>
+        <a href="imageconvert.html"><span class="material-icons">image</span>Image Converter</a>
+        <a href="randomdiscordgif.html"><span class="material-icons">gif</span>Discord Random Gif Finder</a>
       </div>
     </div>
-
     <div class="nav-item">
-      <span>Web</span>
+      <span><span class="material-icons">language</span>Web</span>
       <div class="nav-dropdown">
-        <a href="/colorpicker.html">Color Picker</a>
-        <a href="/notes.html">Quick Notes</a>
+        <a href="/colorpicker.html"><span class="material-icons">palette</span>Color Picker</a>
+        <a href="/notes.html"><span class="material-icons">note</span>Notes</a>
       </div>
     </div>
-
     <div class="nav-item">
-      <span>Fun</span>
+      <span><span class="material-icons">sports_esports</span>Fun</span>
       <div class="nav-dropdown">
-        <a href="/clicker.html">Clicker</a>
+        <a href="/clicker.html"><span class="material-icons">mouse</span>Clicker</a>
       </div>
     </div>
   </nav>
 </header>
 
-<main>
-  <section style="margin-top:60px;max-width:720px">
-    <h1 style="font-size:44px;letter-spacing:-1px;margin-bottom:12px">
-      Welcome to Camden861
-    </h1>
-    <p style="font-size:18px;color:var(--muted)">
-      A clean hub of fast utilities and tools. Use the top menu to navigate between features.
-    </p>
-  </section>
-</main>
+<div class="wrapper">
+  <main>
+  
+  </main>
 </div>
 </body>
 </html>

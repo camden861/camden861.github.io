@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Discord Random GIF Chaos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fcfcfb;
+  --panel:#ffffff;
+  --text:#0e0e0e;
+  --muted:#6b6b6b;
+  --accent:#ffe066;
+  --radius:18px;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  height:100%;
+  font-family:Inter,system-ui;
+  background:var(--bg);
+  color:var(--text);
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+}
+
+.wrapper{
+  width:100%;
+  max-width:1100px;
+  padding:32px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:32px;
+}
+
+.logo{
+  font-weight:800;
+  font-size:28px;
+  letter-spacing:-0.5px;
+}
+
+.logo span{
+  background:var(--accent);
+  padding:6px 12px;
+  border-radius:12px;
+}
+
+.topnav{
+  display:flex;
+  gap:22px;
+}
+
+.nav-item{
+  position:relative;
+  font-weight:600;
+}
+
+.nav-item span{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+
+.nav-item:hover span{
+  background:rgba(0,0,0,0.04);
+}
+
+.nav-dropdown{
+  position:absolute;
+  top:100%;
+  left:0;
+  margin-top:10px;
+  min-width:190px;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 16px 44px rgba(0,0,0,0.14);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(-6px);
+  transition:opacity .2s ease, transform .2s ease;
+  padding:6px;
+  z-index:20;
+}
+
+.nav-dropdown::before{
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:0;
+  right:0;
+  height:12px;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-dropdown:hover{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+.nav-dropdown a{
+  display:block;
+  width:100%;
+  padding:12px 14px 12px 16px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  font-weight:500;
+  border-radius:12px;
+  position:relative;
+  transition:background .18s ease, transform .18s ease, padding-left .18s ease;
+}
+
+.nav-dropdown a::before{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:50%;
+  width:4px;
+  height:0;
+  background:var(--accent);
+  border-radius:4px;
+  transform:translateY(-50%);
+  transition:height .18s ease;
+}
+
+.nav-dropdown a:hover{
+  background:#f6f6f6;
+  transform:translateX(2px);
+  padding-left:20px;
+}
+
+.nav-dropdown a:hover::before{
+  height:60%;
+}
+
+/* ---------- generator styles ---------- */
+main{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex:1; /* fill remaining space below header */
+  width:100%;
+  top: 100px;
+}
+
+.generator-panel{
+  background:var(--panel);
+  padding:36px;
+  border-radius:var(--radius);
+  box-shadow:0 20px 60px rgba(0,0,0,0.1);
+  max-width:720px;
+  width:100%;
+}
+
+.output-wrap{
+  overflow:hidden;
+  transition:max-height .35s ease;
+  max-height:180px;
+}
+
+.output{
+  font-size:1.45rem;
+  line-height:1.45;
+  white-space:pre-wrap;
+  word-break:break-word;
+  min-height:64px;
+  color:var(--text);
+}
+
+.cursor{
+  display:inline-block;
+  width:.9ch;
+  background:var(--accent);
+  margin-left:2px;
+  animation:blink 1s steps(1) infinite;
+}
+
+button{
+  width:100%;
+  border:none;
+  border-radius:16px;
+  padding:18px;
+  font-size:1.05rem;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--accent);
+  color:#050b1f;
+  margin-top:28px;
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+  box-shadow:0 12px 30px rgba(255,224,102,.35);
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 18px 42px rgba(255,224,102,.45);
+}
+
+button:active{
+  transform:translateY(0);
+  box-shadow:0 8px 20px rgba(255,224,102,.3);
+}
+
+.toast{
+  position:fixed;
+  bottom:28px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#101735;
+  padding:14px 22px;
+  border-radius:14px;
+  font-weight:600;
+  opacity:0;
+  pointer-events:none;
+}
+
+.toast.show{
+  animation:toast 2s ease forwards;
+}
+
+@keyframes blink{
+  0%,50%{opacity:1}
+  51%,100%{opacity:0}
+}
+
+@keyframes toast{
+  0%{opacity:0;transform:translate(-50%,20px)}
+  15%{opacity:1;transform:translate(-50%,0)}
+  85%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-10px)}
+}
+
+@keyframes spin{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+
+.loader{
+  border:3px solid rgba(255,224,102,.25);
+  border-top:3px solid var(--accent);
+  border-radius:50%;
+  width:18px;
+  height:18px;
+  animation:spin .7s linear infinite;
+  display:inline-block;
+  vertical-align:middle;
+  margin-left:6px;
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+  <header>
+    <div class="logo"><span>Camden861</span></div>
+    <nav class="topnav">
+      <div class="nav-item">
+        <span>Tools</span>
+        <div class="nav-dropdown">
+          <a href="imageconvert.html">Image Converter</a>
+          <a href="unitconvert.html">Discord Random GIF Chaos</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span>Web</span>
+        <div class="nav-dropdown">
+          <a href="#">placeholder</a>
+          <a href="#">placeholder</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span>Fun</span>
+        <div class="nav-dropdown">
+          <a href="#">placeholder</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="generator-panel">
+      <div class="output-wrap" id="wrap">
+        <div class="output" id="output">ready_<span class="cursor"></span></div>
+      </div>
+      <button id="generateBtn" onclick="generateAndType()">Generate & Copy</button>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+let typing = false;
+const SYMBOLS = "-_+=!?*~.^#@";
+const LETTERS = "abcdefghijklmnopqrstuvwxyz";
+const BATCH_LETTER_COUNT = 6;
+const BATCH_TOTAL_WORDS = 240;
+const OUTPUT_WORD_COUNT = 18;
+const CHAR_INSERT_PROB = 0.95;
+
+function randomChoice(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function getDynamicNumbers(){ 
+  const d = new Date();
+  return [
+    (d.getMonth()+1).toString().padStart(2,'0'),
+    d.getDate().toString().padStart(2,'0'),
+    d.getHours().toString().padStart(2,'0'),
+    d.getMinutes().toString().padStart(2,'0'),
+    d.getSeconds().toString().padStart(2,'0'),
+    d.getMilliseconds().toString()
+  ];
+}
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+async function fetchBatchForLetter(letter, perCount){
+  try{
+    const res = await fetch(`https://api.datamuse.com/words?sp=${letter}*&max=${perCount}`);
+    const data = await res.json();
+    return data.map(w => w.word).filter(w => w && w.length>1);
+  }catch(e){
+    return ["chaos","glitch","random","weird","bruh","oops","zap","bam"];
+  }
+}
+
+async function fetchMultiLetterBatch(totalWords = BATCH_TOTAL_WORDS, letterCount = BATCH_LETTER_COUNT){
+  const lettersPicked = new Set();
+  while(lettersPicked.size < letterCount) lettersPicked.add(LETTERS[Math.floor(Math.random()*LETTERS.length)]);
+  const letters = Array.from(lettersPicked);
+  const per = Math.ceil(totalWords / letters.length);
+  const promises = letters.map(l => fetchBatchForLetter(l, per));
+  const results = await Promise.all(promises);
+  const merged = [].concat(...results);
+  const deduped = Array.from(new Set(merged)).filter(w => /^[a-zA-Z]/.test(w));
+  for(let i = deduped.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [deduped[i],deduped[j]]=[deduped[j],deduped[i]];
+  }
+  return deduped;
+}
+
+function makeRandomInsert(dynNums){
+  const len = randInt(1,4);
+  let out = "";
+  for(let i=0;i<len;i++){
+    const r=Math.random();
+    if(r<0.45) out+=randomChoice(SYMBOLS);
+    else if(r<0.8) out+=String.fromCharCode(97+Math.floor(Math.random()*26));
+    else out+=randomChoice(dynNums);
+  }
+  if(Math.random()<0.08) out+=randomChoice(["+","-","_",".","~"]);
+  return out;
+}
+
+function createChaosTextFromPool(pool){
+  const dynNums = getDynamicNumbers();
+  const slots = OUTPUT_WORD_COUNT;
+  let out="";
+  const available=pool.slice();
+  if(available.length<slots*0.6){ const ext=available.slice(); while(available.length<slots*1.5) available.push(...ext);}
+  for(let i=0;i<slots;i++){
+    let word = available.splice(Math.floor(Math.random()*available.length),1)[0] || "chaos";
+    out+=word;
+    if(Math.random()<CHAR_INSERT_PROB){
+      const junk=makeRandomInsert(dynNums);
+      if(Math.random()<0.35) out+=" "+junk;
+      else if(Math.random()<0.5) out+=junk+" ";
+      else out+=junk;
+    } else if(Math.random()<0.65) out+=" ";
+  }
+  return out.trim();
+}
+
+const outputEl=document.getElementById("output");
+const wrapEl=document.getElementById("wrap");
+const btn=document.getElementById("generateBtn");
+
+async function generateAndType(){
+  if(typing) return;
+  typing=true;
+  btn.disabled=true;
+  outputEl.innerHTML="Generating <span class='loader'></span>";
+  wrapEl.style.maxHeight="180px";
+
+  const pool=await fetchMultiLetterBatch(BATCH_TOTAL_WORDS,BATCH_LETTER_COUNT);
+  const text=createChaosTextFromPool(pool);
+
+  outputEl.innerHTML="<span class='cursor'></span>";
+  let i=0;
+  const speed=24;
+  const timer=setInterval(()=>{
+    outputEl.innerHTML=text.slice(0,i)+"<span class='cursor'></span>";
+    wrapEl.style.maxHeight=outputEl.scrollHeight+12+"px";
+    i++;
+    if(i>text.length){
+      clearInterval(timer);
+      try{navigator.clipboard.writeText(text);}catch(e){}
+      showToast();
+      typing=false;
+      btn.disabled=false;
+    }
+  },speed);
+}
+
+function showToast(){
+  const t=document.getElementById("toast");
+  t.classList.remove("show");
+  void t.offsetWidth;
+  t.classList.add("show");
+}
+</script>
+</body>
+</html>
